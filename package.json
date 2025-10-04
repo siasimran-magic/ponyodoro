@@ -1,0 +1,33 @@
+{
+  "name": "ponyodoro",
+  "version": "1.0.0",
+  "description": "A cute Pomodoro timer with music.",
+  "main": "main.js",
+  "author": "sia simran",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.0.10"
+  },
+  "build": {
+    "appId": "com.siasimran.ponyodoro",
+    "productName": "Ponyodoro Timer",
+    "files": [
+      "main.js",
+      "first_page.html",
+      "styles/",
+      "assets/",
+      "fonts/"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/starfish.ico"
+    }
+  }
+}

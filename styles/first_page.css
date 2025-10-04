@@ -1,0 +1,498 @@
+
+@font-face {
+  font-family: 'Pixelify Sans'; 
+    src: url('../fonts/PixelifySans-Regular.ttf') format('truetype'); 
+  font-weight: normal;
+  font-style: normal;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%; 
+  overflow: hidden;
+  font-family: 'Pixelify Sans', monospace;
+
+   -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.start_page {
+  position: relative;
+  width: 230px;
+  height: 315px;
+   margin: 25px auto 0 auto; 
+   background-image: url('../assets/ponyo_start_page.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.logo {
+   position: absolute; 
+  width: 206px;
+  height:66px;
+left: 10px;
+top: 3px;   
+   
+  background: url('../assets/ponyodoro_logo-removebg-preview.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 2;
+}
+
+
+
+.titlebar {
+    width: 100%;
+    height: 25px;
+    background-color: #333;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    position: fixed; 
+    top: 0;
+    left: 0;
+     -webkit-font-smoothing: none;
+   
+    -webkit-app-region: drag; 
+}
+
+.titlebar .title {
+    padding-left: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.titlebar .controls {
+    display: flex;
+    height: 100%;
+}
+
+.titlebar-button {
+ 
+    -webkit-app-region: no-drag;
+
+    width: 40px;
+    height: 100%;
+    border: none;
+    background-color: transparent;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.titlebar-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.titlebar-button.cancel-btn {
+    font-size: 12px;
+    font-family: 'Pixelify Sans', sans-serif;
+    width: 50px;
+}
+
+.titlebar-button.cancel-btn:hover {
+    background-color: #E81123;
+}
+
+.app-container {
+    margin-top: 40px; 
+   
+}
+
+.backBtn {
+    margin-left: 8px;
+}
+.backBtn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+
+.titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.start_btn {
+
+display: flex;
+
+flex-direction: row;
+
+justify-content: center;
+
+align-items: center;
+
+padding: 3px 26px;
+
+gap: 10px;
+
+
+
+position: absolute;
+
+width: 119px;
+height: 47px;
+
+left: 35px;
+
+top: 90px;
+cursor: pointer;
+
+
+background: #DC8584;
+
+border-radius: 20px;
+
+}
+
+
+
+.start_btn .start_btn_text {
+
+ font-family: 'Pixelify Sans', sans-serif; 
+
+ font-weight: 400;
+
+ font-size: 15px;
+
+line-height: 14px;
+
+color: #FDFAFA;
+-webkit-font-smoothing: none;
+
+}
+.start_btn:hover {
+    transform: translateY(-2px); 
+    filter: brightness(1.1);   
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+/*midde page ahhhhhhhhhhhh finally*/
+.logo2 {
+   position: absolute; 
+  width: 206px;
+  height:66px;
+left: 10px;
+top: 2px;   
+   
+  background: url('../assets/ponyodoro_logo-removebg-preview.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 2;
+}
+
+.middle_page {
+  position: relative;
+  width: 230px;
+  height: 315px;
+   margin: 25px auto 0 auto; 
+   background-image: url('../assets/middle_page.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+.hidden {
+    display: none !important;
+}
+.middle_page_work {
+position: absolute;
+width: 74px;
+height: 23px;
+left: 100px;
+top: 55px;
+font-family: 'Pixelify Sans';
+font-style: normal;
+font-weight: 400;
+font-size: 15px;
+line-height: 24px;
+color: #FFFFFF;
+text-shadow: 1px 1px 7px rgba(255, 247, 247, 0.25);
+}
+.middle_page_break {
+position: absolute;
+width: 74px;
+height: 23px;
+left: 100px;
+top: 130px;
+font-family: 'Pixelify Sans';
+font-style: normal;
+font-weight: 400;
+font-size: 15px;
+line-height: 24px;
+color: #FFFFFF;
+text-shadow: 1px 1px 7px rgba(255, 247, 247, 0.25);
+}
+.time_adjuster {
+
+  position: absolute; 
+  left: 40px;         
+  width: 150px;    
+  
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+}
+
+
+.time_value {
+    color: white;
+    font-family: 'Fira Code', 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-size: 22px;
+    font-weight: bold;
+    width: 40px;
+    text-align: center;
+} 
+
+.adjust_btn {
+    background: none;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.adjust_btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.adjust_btn svg path {
+    stroke: white;
+    transition: all 0.2s ease;
+}
+
+.adjust_btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: #2A779F;
+}
+
+.adjust_btn:hover svg path {
+    stroke: #2A779F;
+}
+
+.start_btn2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3px 26px;
+    gap: 10px;
+    position: absolute;
+    width: 35px;
+    height: 12px;
+    left: 30px;
+    top: 40px;
+    background: #90CF54;
+    border-radius: 20px;
+
+ 
+    z-index: 10;
+}
+.start_btn2 .start_btn_text2 {
+
+ font-family: 'Pixelify Sans', sans-serif; 
+
+ font-weight: 400;
+
+ font-size: 10px;
+
+line-height: 14px;
+
+color: #FDFAFA;
+-webkit-font-smoothing: none;
+
+}
+.start_btn2 .start_btn_text2:hover{
+cursor: pointer;
+ transform: scale(1.25);
+}
+
+
+
+/*TIMER PAGE!*/
+.logo3{
+  position: absolute; 
+  width: 206px;
+  height:66px;
+left: 10px;
+top: 3px;   
+  background: url('../assets/ponyodoro_logo-removebg-preview.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 2;
+  filter: drop-shadow(0px 4px 4px #DC8584);
+}
+.timer_page{
+  position: relative;
+  width: 230px;
+  height: 315px;
+   margin: 25px auto 0 auto; 
+   background-image: url('../assets/timer.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.timer-label{
+  position: absolute;
+width: 74px;
+height: 23px;
+left: 100px;
+top: 100px;
+font-family: 'Pixelify Sans';
+font-style: normal;
+font-weight: 400;
+font-size: 15px;
+line-height: 24px;
+color: #FFFFFF;
+text-shadow: 0px 4px 4px rgba(30, 30, 30, 0.8);
+}
+.timer-button {
+    position: absolute;
+    width: 90px;
+    height: 46px;
+    left: 79px;
+    top: 124px;
+    border-radius: 90px;
+    background: #A7DDDF;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+    /* Centering properties */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Good practices for buttons */
+    border: none;
+    cursor: pointer;
+    transition: filter 0.2s; 
+}
+
+.timer-button:hover {
+    filter: brightness(1.1); 
+}
+
+.timer-button-text {
+ 
+    font-family: 'Fira Code', 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-weight: 700; 
+    font-size: 20px;
+    line-height: 1;
+    color: #DC8584; 
+    -webkit-font-smoothing: none;
+}
+.restart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3px 26px;
+    gap: 10px;
+    position: absolute;
+    width: 30px;
+    height: 10px;
+    left: 81px;
+    top: 180px; 
+    background: #A7DDDF;
+    border-radius: 20px;
+border: none;
+    cursor: pointer;
+
+    z-index: 10;
+}
+.restart .restart_text {
+
+ font-family: 'Pixelify Sans', sans-serif;
+
+ font-weight: 400;
+
+ font-size: 8px;
+
+line-height: 14px;
+
+color: #DC8584;
+-webkit-font-smoothing: none;
+
+}
+.start_btn2 .start_btn_text2:hover{
+cursor: pointer;
+ transform: scale(1.25);
+}
+
+.playbar{
+position: absolute;
+width: 120px;
+height: 35px;
+left: 60px;
+top: 260px;
+background: #12323D;
+border: 1px solid #FFFFFF;
+box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+border-radius: 20px;
+
+display: flex;
+            flex-direction: column; 
+            align-items: center;   
+            justify-content: center;
+            padding: 2px 5px;       
+            box-sizing: border-box; 
+            overflow: hidden;   
+}
+.track-info {
+            
+            text-align: center;
+            color: white;
+            width: 100%;
+        }
+
+        #track-title {
+            font-weight: bold;
+            font-size: 9px; 
+            
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #track-artist {
+            display: none;
+        }
+
+  
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 10px; 
+            cursor: pointer;
+            margin: 0 5px; 
+            padding: 0;     
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .controls button:hover {
+            color: #333;
+            transform: scale(1.1);
+        }
+
+        #play-pause-btn {
+            font-size: 14px; 
+        }

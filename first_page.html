@@ -1,0 +1,322 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Ponyodoro Timer</title>
+    <link rel="stylesheet" href="styles\first_page.css"> 
+</head>
+<body>
+    <div class="titlebar">
+
+    <div class="titlebar-left">
+        <button id="backBtn" class="titlebar-button hidden">←</button>
+        <div class="title">PONYODORO</div>
+    </div>
+
+    <div class="controls">
+        <button id="minimizeBtn" class="titlebar-button ">-</button>
+        <button id="closeBtn" class="titlebar-button cancel-btn">✖</button>
+    </div>
+
+</div>
+   
+<div class="start_page" id="start_page">
+    <div class="logo"></div>
+      
+    <div class="start_btn" id="start_btn">
+        <div class="start_btn_text" >start</div>
+    </div>
+ 
+</div>
+
+
+<div class="middle_page hidden" id="middle_page">
+    <div class="logo2"></div>
+    <div class="middle_page_work">work</div>
+    <div class="time_adjuster" style="top: 80px;">
+    <button id="work-increment" class="adjust_btn">
+        <svg viewBox="0 0 27 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.5 4.375V16.625M21.375 10.5H5.625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+    <span id="work-value" class="time_value">15</span>
+    <button id="work-decrement" class="adjust_btn">
+        <svg viewBox="0 0 27 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.375 10.5H5.625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+</div>
+<div class="middle_page_break">break</div>
+<div class="time_adjuster" style="top: 155px;">
+    <button id="break-increment" class="adjust_btn">
+        <svg viewBox="0 0 27 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.5 4.375V16.625M21.375 10.5H5.625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+    <span id="break-value" class="time_value">5</span>
+    <button id="break-decrement" class="adjust_btn">
+        <svg viewBox="0 0 27 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.375 10.5H5.625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+    <div class="start_btn2" id="start_btn2">
+        <div class="start_btn_text2" >start</div>
+    </div>
+</div>
+    </div>
+
+<div class="timer_page hidden" id="timer_page">
+    <div class="logo3"></div>
+      <div class="timer-label" id="timer-label">working</div>
+    <div class="timer-button" id="timer-button">
+        <div class="timer-button-text" id="timer">15:00</div>
+       
+
+    </div>
+    <div class="restart hidden" id="restart">
+        <div class="restart_text">restart</div>
+    </div>
+ <div class="playbar">
+        <div class="track-info">
+            <div id="track-title">Track Title</div>
+            <div id="track-artist">Artist Name</div>
+        </div>
+        <div class="controls">
+            <button id="prev-btn">◄◄</button>
+            <button id="play-pause-btn">►</button>
+            <button id="next-btn">►►</button>
+        </div>
+</div>
+
+<audio id="alarm-sound" src="assets/alarm.mp3"></audio>
+<audio id="music-player"></audio>
+
+<script>
+
+    const closeBtn = document.getElementById('closeBtn');
+    closeBtn.addEventListener('click', () => {
+        require('@electron/remote').getCurrentWindow().close();
+    });
+    const miniBtn = document.getElementById('minimizeBtn');
+    miniBtn.addEventListener('click', () => {
+        require('@electron/remote').getCurrentWindow().minimize();
+    });
+
+    const startbtn = document.getElementById('start_btn'); 
+    const startPage = document.getElementById('start_page');
+    const middlePage = document.getElementById('middle_page');
+    const timer_page = document.getElementById('timer_page');
+    const backBtn = document.getElementById('backBtn');
+
+    function goback() {
+
+        middlePage.classList.add('hidden');
+        timer_page.classList.add('hidden');
+        startPage.classList.remove('hidden');
+        backBtn.classList.add('hidden');
+    }
+    backBtn.addEventListener('click', goback);
+
+    function goToMiddlePage() {
+        startPage.classList.add('hidden');
+        middlePage.classList.remove('hidden');
+        backBtn.classList.remove('hidden');
+    }
+    startbtn.addEventListener('click', goToMiddlePage);
+
+    const winc = document.getElementById('work-increment');
+    const wdec = document.getElementById('work-decrement');
+    const binc = document.getElementById('break-increment');
+    const bdec = document.getElementById('break-decrement');
+    const work_val = document.getElementById('work-value');
+    const break_val = document.getElementById('break-value');
+    let incval1 = 15;
+    let incval2 = 5;
+
+    function incvalw() {
+         incval1++; work_val.textContent = incval1;
+         }
+    function decvalw() {
+         if (incval1 > 1) { incval1--; } work_val.textContent = incval1; 
+        }
+    function incvalb() { 
+        incval2++; break_val.textContent = incval2;
+     }
+    function decvalb() { if (incval2 > 1) {
+         incval2--; } break_val.textContent = incval2; 
+        }
+
+    winc.addEventListener('click', incvalw);
+    binc.addEventListener('click', incvalb);
+    wdec.addEventListener('click', decvalw);
+    bdec.addEventListener('click', decvalb);
+
+const start_btn2 = document.getElementById('start_btn2');
+const restart = document.getElementById('restart');
+const timerLabel = document.getElementById('timer-label');
+const timerDisplay = document.getElementById('timer');
+const alarmSound = document.getElementById('alarm-sound');
+
+
+let countdown;
+let secondsRemaining;
+let isWorkSession = true;
+
+
+start_btn2.addEventListener('click', () => {
+    middlePage.classList.add('hidden');
+    timer_page.classList.remove('hidden');
+    backBtn.classList.remove('hidden');
+    startWorkSession();
+});
+
+restart.addEventListener('click', () => {
+    timer_page.classList.add('hidden');
+    middlePage.classList.remove('hidden');
+});
+
+const audioPlayer = document.getElementById('music-player');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const trackTitle = document.getElementById('track-title');
+        const trackArtist = document.getElementById('track-artist');
+
+        const playlist = [
+            {
+                title: 'Ramen with Sosuke',
+                
+                src: 'assets/audio1.mp3'
+            },
+            {
+                title: 'Underwater Lanterns',
+                
+                src: 'assets/audio2.mp3'
+            },
+            {
+                title: 'Ponyos Seaside Dreams',
+                
+                src: 'assets/audio3.mp3'
+            }
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+
+        function loadTrack(trackIndex) {
+            const track = playlist[trackIndex];
+            audioPlayer.src = track.src;
+            trackTitle.textContent = track.title;
+
+        }
+
+        function playTrack() {
+            isPlaying = true;
+            audioPlayer.play();
+            playPauseBtn.textContent = '❚❚';
+        }
+
+        function pauseTrack() {
+            isPlaying = false;
+            audioPlayer.pause();
+            playPauseBtn.textContent = '►';
+        }
+
+        function nextTrack() {
+            currentTrackIndex++;
+            if (currentTrackIndex >= playlist.length) {
+                currentTrackIndex = 0;
+            }
+            loadTrack(currentTrackIndex);
+            playTrack();
+        }
+
+        function prevTrack() {
+            currentTrackIndex--;
+            if (currentTrackIndex < 0) {
+                currentTrackIndex = playlist.length - 1;
+            }
+            loadTrack(currentTrackIndex);
+            playTrack();
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pauseTrack();
+            } else {
+                playTrack();
+            }
+        });
+
+        nextBtn.addEventListener('click', nextTrack);
+        prevBtn.addEventListener('click', prevTrack);
+        audioPlayer.addEventListener('ended', nextTrack);
+        loadTrack(currentTrackIndex);
+
+function tick() {
+    if (secondsRemaining <= 0) {
+        clearInterval(countdown);
+        audioPlayer.pause();
+        
+        if (alarmSound) {
+            alarmSound.play();
+        } else {
+            handleNextSession();
+        }
+        return;
+    }
+    
+    updateDisplay();
+    secondsRemaining--;
+}
+
+alarmSound.addEventListener('ended', () => {
+    if (isPlaying) {
+        playTrack();
+    }
+    handleNextSession();
+});
+
+function handleNextSession() {
+    if (isWorkSession) {
+        startBreakSession();
+    } else {
+        endCycle();
+    }
+}
+function startWorkSession() {
+    isWorkSession = true;
+    timerLabel.textContent = 'work';
+    secondsRemaining = incval1 * 60;
+    restart.classList.add('hidden');
+    updateDisplay();
+    countdown = setInterval(tick, 1000);
+}
+
+function startBreakSession() {
+    isWorkSession = false;
+    timerLabel.textContent = 'break';
+    secondsRemaining = incval2 * 60;
+    updateDisplay();
+    countdown = setInterval(tick, 1000);
+}
+
+function endCycle() {
+    timerLabel.textContent = "Done!";
+    timerDisplay.textContent = "00:00";
+    restart.classList.remove('hidden');
+}
+
+function updateDisplay() {
+    const mins = Math.floor(secondsRemaining / 60);
+    const secs = secondsRemaining % 60;
+    timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+
+
+</script>
+
+
+
+</body>
+</html>
