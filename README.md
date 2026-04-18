@@ -4,7 +4,7 @@ A beautiful, Studio Ghibli-inspired desktop Pomodoro timer designed to enhance f
 Note: Take a screenshot of your finished application, upload it to a free image host like Imgur, and replace the URL above with your image link.
 
 
-✨ Key Features
+ Key Features
 
 
 Customizable Timers: Easily set custom durations for both "Work" and "Break" sessions using an interactive UI before starting the timer.
@@ -23,7 +23,7 @@ Shareable Installer: Packaged for Windows using electron-builder, creating a pro
 
 
 
-🛠️ Tech Stack
+ Tech Stack
 
 
 Framework: Electron.js
